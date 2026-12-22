@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohammed Ismail Hossen portfolio
 
-## Getting Started
+Next.js App Router migration of the supplied HTML. The original is preserved in `reference/index.html`. All ten sections retain their original copy, colours, typography, spacing and breakpoints. React Server Components render the page; only the email form needs client JavaScript. A mobile menu and keyboard focus styles improve access.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 22 LTS and pnpm 11.13.0.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production and verification:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm build
+pnpm start
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The build uses webpack because this environment blocks the local port used by Turbopack's CSS worker. Development retains the existing Turbopack Tailwind integration.
 
-## Learn More
+## Content and assets
 
-To learn more about Next.js, take a look at the following resources:
+Edit `data/portfolio.ts` for original page copy. Section layouts live in `components/sections/`; header, footer and email form live in `components/`. Link destinations are in those components. Original CSS tokens are at the top of `app/globals.css`. System sans and Georgia intentionally match the source; no remote font downloads are needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The eight original photographs are statically imported from `app/assest/` in `data/photos.ts`. Photo 8 is the hero portrait. Photos 1–7 appear once in the Photo Journal, with captions and full original aspect ratios. Change image captions in `data/photos.ts`. Original files are preserved and Next Image generates responsive optimized versions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The CV is still missing: add `public/Mohammed_Ismail_Hossen_CV.pdf` to enable the existing download links.
 
-## Deploy on Vercel
+The contact form validates input and opens a `mailto:` draft. It does not submit or deliver email; the visitor must send the message in their email client.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import this repository, choose Next.js with the repository root as root directory, and retain the native output settings. Use the package scripts above. Configure `SITE_URL` with the real HTTPS origin to enable canonical URLs and sitemap entries. `.env.example` documents the setting. Without it no production origin is invented. No deployment has been performed.
+
+## Verification and limitations
+
+TypeScript, ESLint and a production build have passed. Playwright checks HTTP 200, section rendering, horizontal overflow at ten widths from 320 to 2560, mobile navigation and required form validation. Screenshots of both source and migrated pages are saved under `test-results/` at 375, 768, 1024, 1440 and 1920 pixels. The historical HTML references lack their original asset paths; the updated portfolio uses the eight supplied photos and an improved full-frame gallery. Screenshots are comparison artifacts, not approved visual baselines. Lighthouse scores have not been measured. Mail client delivery and external destinations have not been independently verified.
+
+Installed stack: Next.js 16.5.3, React/React DOM 19.3.1, Tailwind CSS 4.3.3, Playwright 1.66.1, Prettier 3.10.3. See the lockfile for exact remaining dependencies. Motion and icon libraries are unnecessary for this source's CSS-only interactions and text arrows.
+
+## Mobile and motion polish
+
+The shared palette uses evergreen shades with subtle matching gradients. Mobile layouts include larger touch targets, a full-width primary action, readable form inputs and an expandable menu that closes after selection or Escape. The hero portrait floats gently using CSS transforms; the photo itself retains its full aspect ratio. Reduced-motion preferences disable all animations. Browser checks cover both motion modes, menu focus behavior and all eight loaded photos. The build remains compatible with Vercel's native Next.js output; deployment has not been performed.
