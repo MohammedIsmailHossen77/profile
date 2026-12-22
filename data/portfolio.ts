@@ -96,7 +96,7 @@ export const portfolioCopy = {
   contact4:
     "For business development, B2B sales, marketing, commercial coordination, supply-chain-related support or professional collaboration, feel free to reach out.",
   contact5: "mdiismail77@gmail.com",
-  contact6: "WhatsApp: +60 17 300 7734",
+  contact6: "WhatsApp: +8801617786341",
   contact7: "LinkedIn profile ↗",
   contact8: "Gombak, Selangor, Malaysia",
   capabilities1: "02 / Capabilities",

@@ -15,7 +15,7 @@ export default function Contact() {
           <div className="contact-links">
             <a href="mailto:mdiismail77@gmail.com">{portfolioCopy.contact5}</a>
             <a
-              href="https://wa.me/60173007734"
+              href="https://wa.me/8801617786341"
               target="_blank"
               rel="noopener noreferrer"
             >
